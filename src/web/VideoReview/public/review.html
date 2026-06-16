@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <title>Review</title>
+    <link rel="stylesheet" href="/script/semantic/semantic.min.css">
+    <link rel="stylesheet" href="/VideoReview/public/review.css">
+</head>
+<body>
+    <main class="public-review">
+        <section id="unlockView" class="unlock-view hidden">
+            <form id="unlockForm" class="unlock-panel">
+                <h1 id="unlockTitle">Video review</h1>
+                <input id="reviewerName" type="text" placeholder="Your name" autocomplete="name">
+                <input id="reviewerEmail" type="email" placeholder="Email optional" autocomplete="email">
+                <input id="passcodeInput" type="password" placeholder="Passcode">
+                <button class="primary-button" type="submit"><i class="unlock icon"></i><span>Open review</span></button>
+            </form>
+        </section>
+
+        <section id="reviewView" class="review-view hidden">
+            <header class="review-top">
+                <div>
+                    <h1 id="projectTitle">Video review</h1>
+                    <p id="projectMeta"></p>
+                </div>
+                <select id="assetSelect"></select>
+                <select id="versionSelect"></select>
+            </header>
+            <div class="review-layout">
+                <div class="player-column">
+                    <div class="player-shell">
+                        <div class="video-stage" id="videoStage">
+                            <video id="reviewVideo" playsinline preload="metadata"></video>
+                            <canvas id="annotationCanvas"></canvas>
+                        </div>
+                        <div class="player-controls">
+                            <div class="timeline" id="timeline" title="Seek">
+                                <div class="timeline-fill" id="timelineFill"></div>
+                                <div class="timeline-markers" id="timelineMarkers"></div>
+                            </div>
+                            <div class="control-row">
+                                <button class="icon-button player-btn" id="playBtn" title="Play or pause"><i class="play icon"></i></button>
+                                <span id="timeLabel" class="time-label">00:00 / 00:00</span>
+                                <button class="icon-button player-btn" id="drawToggleBtn" title="Draw annotation"><i class="paint brush icon"></i></button>
+                                <button class="icon-button player-btn" id="fullscreenBtn" title="Fullscreen"><i class="expand icon"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="annotation-tools hidden" id="annotationTools">
+                        <div class="segmented">
+                            <button type="button" class="tool-option active" data-tool="pen" title="Pen"><i class="pencil alternate icon"></i></button>
+                            <button type="button" class="tool-option" data-tool="rect" title="Rectangle"><i class="square outline icon"></i></button>
+                            <button type="button" class="tool-option" data-tool="arrow" title="Arrow"><i class="long arrow alternate right icon"></i></button>
+                        </div>
+                        <input id="annotationColor" type="color" value="#00b7ff" title="Color">
+                        <input id="annotationWidth" type="range" min="2" max="16" value="5" title="Stroke width">
+                        <button class="secondary-button" id="undoAnnotationBtn" type="button"><i class="undo icon"></i><span>Undo</span></button>
+                        <button class="secondary-button" id="clearAnnotationBtn" type="button"><i class="trash icon"></i><span>Clear</span></button>
+                    </div>
+                </div>
+                <aside class="comment-panel">
+                    <form id="commentForm" class="comment-form">
+                        <div class="comment-form-head">
+                            <span id="commentTime">00:00</span>
+                            <button type="button" class="icon-button" id="captureTimeBtn" title="Use current time"><i class="crosshairs icon"></i></button>
+                        </div>
+                        <textarea id="commentBody" rows="3" placeholder="Add a timecoded comment"></textarea>
+                        <button class="primary-button" type="submit"><i class="comment icon"></i><span>Add comment</span></button>
+                    </form>
+                    <div class="decision-row">
+                        <button class="secondary-button" data-decision="approved"><i class="check icon"></i><span>Approve</span></button>
+                        <button class="secondary-button" data-decision="changes_requested"><i class="exclamation triangle icon"></i><span>Request changes</span></button>
+                    </div>
+                    <div id="commentsList" class="comments-list"></div>
+                </aside>
+            </div>
+        </section>
+        <div id="toast" class="toast hidden"></div>
+    </main>
+    <script src="/script/jquery.min.js"></script>
+    <script src="/VideoReview/public/review.js"></script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <title>Video Review</title>
+    <link rel="stylesheet" href="../script/semantic/semantic.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="../script/jquery.min.js"></script>
+    <script src="../script/ao_module.js"></script>
+</head>
+<body>
+    <main class="review-app">
+        <aside class="project-rail">
+            <div class="rail-head">
+                <div>
+                    <h1>Video Review</h1>
+                    <span id="projectCount">0 projects</span>
+                </div>
+                <button class="icon-button" id="refreshProjectsBtn" title="Refresh projects"><i class="refresh icon"></i></button>
+            </div>
+            <form id="projectForm" class="stacked-form">
+                <input id="projectTitle" type="text" placeholder="Project title" autocomplete="off">
+                <textarea id="projectDescription" rows="2" placeholder="Description"></textarea>
+                <button type="submit" class="primary-button"><i class="plus icon"></i><span>New project</span></button>
+            </form>
+            <div id="projectList" class="project-list"></div>
+        </aside>
+
+        <section class="review-workspace">
+            <header class="workspace-top">
+                <div>
+                    <h2 id="activeProjectTitle">Select a project</h2>
+                    <p id="activeProjectMeta">Create or open a review project.</p>
+                </div>
+                <div class="workspace-actions">
+                    <button class="secondary-button" id="copyLinkBtn" disabled><i class="copy icon"></i><span>Copy link</span></button>
+                    <button class="secondary-button" id="newLinkBtn" disabled><i class="share alternate icon"></i><span>Review link</span></button>
+                </div>
+            </header>
+
+            <div id="emptyState" class="empty-state">
+                <div class="empty-mark"><i class="film icon"></i></div>
+                <h2>No review loaded</h2>
+                <p>Create a project or choose one from the list.</p>
+            </div>
+
+            <div id="projectView" class="project-view hidden">
+                <section class="asset-panel">
+                    <div class="asset-toolbar">
+                        <div class="asset-tabs" id="assetTabs"></div>
+                        <form id="assetForm" class="inline-form">
+                            <input id="assetTitle" type="text" placeholder="Asset title">
+                            <button class="icon-button strong" type="submit" title="Add asset"><i class="plus icon"></i></button>
+                        </form>
+                    </div>
+                    <form id="versionForm" class="version-form">
+                        <select id="versionSelect"></select>
+                        <input id="videoPath" type="text" placeholder="user:/path/to/video.mp4">
+                        <input id="versionNotes" type="text" placeholder="Version notes">
+                        <button type="submit" class="primary-button"><i class="upload icon"></i><span>Add version</span></button>
+                    </form>
+                </section>
+
+                <section class="review-grid">
+                    <div class="player-column">
+                        <div class="player-shell">
+                            <div class="video-stage" id="videoStage">
+                                <video id="reviewVideo" playsinline preload="metadata"></video>
+                                <canvas id="annotationCanvas"></canvas>
+                            </div>
+                            <div class="player-controls">
+                                <div class="timeline" id="timeline" title="Seek">
+                                    <div class="timeline-fill" id="timelineFill"></div>
+                                    <div class="timeline-markers" id="timelineMarkers"></div>
+                                </div>
+                                <div class="control-row">
+                                    <button class="icon-button player-btn" id="playBtn" title="Play or pause"><i class="play icon"></i></button>
+                                    <span id="timeLabel" class="time-label">00:00 / 00:00</span>
+                                    <button class="icon-button player-btn" id="muteBtn" title="Mute"><i class="volume up icon"></i></button>
+                                    <input id="volumeSlider" class="volume-slider" type="range" min="0" max="1" step="0.01" value="1" title="Volume">
+                                    <div class="spacer"></div>
+                                    <button class="icon-button player-btn" id="drawToggleBtn" title="Draw annotation"><i class="paint brush icon"></i></button>
+                                    <button class="icon-button player-btn" id="fullscreenBtn" title="Fullscreen"><i class="expand icon"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="annotation-tools hidden" id="annotationTools">
+                            <div class="segmented">
+                                <button type="button" class="tool-option active" data-tool="pen" title="Pen"><i class="pencil alternate icon"></i></button>
+                                <button type="button" class="tool-option" data-tool="rect" title="Rectangle"><i class="square outline icon"></i></button>
+                                <button type="button" class="tool-option" data-tool="arrow" title="Arrow"><i class="long arrow alternate right icon"></i></button>
+                            </div>
+                            <input id="annotationColor" type="color" value="#00b7ff" title="Color">
+                            <input id="annotationWidth" type="range" min="2" max="16" value="5" title="Stroke width">
+                            <button class="secondary-button" id="undoAnnotationBtn" type="button"><i class="undo icon"></i><span>Undo</span></button>
+                            <button class="secondary-button" id="clearAnnotationBtn" type="button"><i class="trash icon"></i><span>Clear</span></button>
+                            <button class="primary-button" id="saveAnnotationBtn" type="button"><i class="save icon"></i><span>Save</span></button>
+                        </div>
+                    </div>
+
+                    <aside class="comment-panel">
+                        <form id="commentForm" class="comment-form">
+                            <div class="comment-form-head">
+                                <span id="commentTime">00:00</span>
+                                <button type="button" class="icon-button" id="captureTimeBtn" title="Use current time"><i class="crosshairs icon"></i></button>
+                            </div>
+                            <textarea id="commentBody" rows="3" placeholder="Add a timecoded comment"></textarea>
+                            <button class="primary-button" type="submit"><i class="comment icon"></i><span>Add comment</span></button>
+                        </form>
+                        <div id="commentsList" class="comments-list"></div>
+                    </aside>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <dialog id="linkDialog" class="review-dialog">
+        <form id="linkForm" method="dialog">
+            <h3>Create review link</h3>
+            <input id="linkLabel" type="text" placeholder="Link label">
+            <input id="linkPasscode" type="password" placeholder="Optional passcode">
+            <menu>
+                <button class="secondary-button" id="cancelLinkBtn" type="button">Cancel</button>
+                <button class="primary-button" id="createLinkBtn" type="submit"><i class="share alternate icon"></i><span>Create</span></button>
+            </menu>
+        </form>
+    </dialog>
+
+    <div id="toast" class="toast hidden"></div>
+    <script src="app.js"></script>
+</body>
+</html>

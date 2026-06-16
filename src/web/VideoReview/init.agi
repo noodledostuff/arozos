@@ -1,0 +1,21 @@
+/*
+    Video Review App Register Script
+*/
+
+var moduleLaunchInfo = {
+    Name: "Video Review",
+    Desc: "Timecoded video review, comments, approvals and annotations",
+    Group: "Media",
+    IconPath: "VideoReview/img/module_icon.svg",
+    Version: "0.1.0",
+    StartDir: "VideoReview/index.html",
+    SupportFW: true,
+    LaunchFWDir: "VideoReview/index.html",
+    SupportEmb: true,
+    LaunchEmb: "VideoReview/embedded.html",
+    InitFWSize: [1280, 820],
+    InitEmbSize: [1180, 760],
+    SupportedExt: [".mp4", ".webm", ".ogg", ".mov", ".m4v", ".mkv"]
+}
+
+registerModule(JSON.stringify(moduleLaunchInfo));
